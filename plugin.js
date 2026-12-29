@@ -21,6 +21,8 @@
  *   GET /v1/billing/credits?orgId=<org id>
  */
 
+// Keep in sync with channelConfig.userAgent.default: marketplaces read meta
+// as a plain literal and cannot follow this constant.
 const DEFAULT_UA = "new-api-commandcode/1.0.0";
 const SESSION_HEADER = "CommandCode-Session-Id";
 const SESSION_PREFIX = "cc-";
@@ -124,7 +126,7 @@ export const meta = {
           en: "User-Agent sent to Command Code. Leave empty to use the plugin default.",
           zh: "发送给 Command Code 的 User-Agent，留空使用插件默认值。",
         },
-        default: DEFAULT_UA,
+        default: "new-api-commandcode/1.0.0",
         maxLength: 128,
       },
       sessionMode: {
